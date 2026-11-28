@@ -165,7 +165,7 @@ def tradingview_history(symbol: str, bars: int = 2600) -> pd.DataFrame:
         for m, p in [
             ("set_auth_token", ["unauthorized_user_token"]),
             ("chart_create_session", [sid, ""]),
-            ("resolve_symbol", [sid, "sym_1", json.dumps({"symbol": symbol, "adjustment": "splits"})]),
+            ("resolve_symbol", [sid, "sym_1", "=" + json.dumps({"symbol": symbol, "adjustment": "splits"})]),
             ("create_series", [sid, "s1", "s1", "sym_1", "1D", bars]),
         ]:
             ws.send(frame(m, p))
@@ -528,7 +528,7 @@ st.subheader(display)
 meta = [x for x in [row["code"], row["market"], row["sector"],
                     "Shariah ✓" if str(row["shariah"]).lower() == "true" else ""] if x]
 st.caption(" · ".join(meta))
-fallback_msg = f" (Yahoo unavailable — {price_notes[0].split(': ', 1)[-1]})" if price_src == "TradingView" and price_notes else ""
+fallback_msg = " (Yahoo unavailable, switched automatically)" if price_src == "TradingView" and src_pref == "Auto" else ""
 st.caption(f"Prices from **{price_src}**{fallback_msg} · last bar {daily_ind.index[-1]:%d %b %Y} · RM, may be delayed")
 
 m1, m2 = st.columns(2)
